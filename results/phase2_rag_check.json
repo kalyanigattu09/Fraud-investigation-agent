@@ -1,0 +1,161 @@
+{
+  "index_info": {
+    "num_chunks": 21,
+    "embedding_dim": 384,
+    "model_name": "all-MiniLM-L6-v2",
+    "index_dir": "models\\faiss_index"
+  },
+  "smoke_test_hit_rate_at_3": 1.0,
+  "checks": [
+    {
+      "query": "TRANSFER drains exact sender balance to zero",
+      "expected_policy": "POL-001",
+      "hit_at_3": true,
+      "top_results": [
+        {
+          "citation": "[POL-002 \u00a72]",
+          "section_title": "Non-Merchant Zero Destination Balance",
+          "score": 0.5777,
+          "source_file": "POL-002_recipient_fan_in_and_velocity.md"
+        },
+        {
+          "citation": "[POL-001 \u00a72]",
+          "section_title": "Exact Balance Drain Signal",
+          "score": 0.495,
+          "source_file": "POL-001_high_risk_types_and_draining.md"
+        },
+        {
+          "citation": "[POL-002 \u00a71]",
+          "section_title": "Recipient Fan-In Velocity",
+          "score": 0.4046,
+          "source_file": "POL-002_recipient_fan_in_and_velocity.md"
+        }
+      ]
+    },
+    {
+      "query": "recipient account received many inbound transfers from different senders",
+      "expected_policy": "POL-002",
+      "hit_at_3": true,
+      "top_results": [
+        {
+          "citation": "[POL-002 \u00a71]",
+          "section_title": "Recipient Fan-In Velocity",
+          "score": 0.5722,
+          "source_file": "POL-002_recipient_fan_in_and_velocity.md"
+        },
+        {
+          "citation": "[POL-002 \u00a72]",
+          "section_title": "Non-Merchant Zero Destination Balance",
+          "score": 0.4662,
+          "source_file": "POL-002_recipient_fan_in_and_velocity.md"
+        },
+        {
+          "citation": "[POL-002 \u00a73]",
+          "section_title": "Sparse Sender History Limitation",
+          "score": 0.4578,
+          "source_file": "POL-002_recipient_fan_in_and_velocity.md"
+        }
+      ]
+    },
+    {
+      "query": "merchant PAYMENT account has zero oldbalanceDest",
+      "expected_policy": "POL-003",
+      "hit_at_3": true,
+      "top_results": [
+        {
+          "citation": "[POL-003 \u00a71]",
+          "section_title": "Merchant Zero Balance Is Normal",
+          "score": 0.6749,
+          "source_file": "POL-003_merchant_and_low_risk_payments.md"
+        },
+        {
+          "citation": "[POL-003 \u00a72]",
+          "section_title": "Low-Risk Types (`PAYMENT`, `CASH_IN`, `DEBIT`)",
+          "score": 0.4642,
+          "source_file": "POL-003_merchant_and_low_risk_payments.md"
+        },
+        {
+          "citation": "[POL-002 \u00a72]",
+          "section_title": "Non-Merchant Zero Destination Balance",
+          "score": 0.4476,
+          "source_file": "POL-002_recipient_fan_in_and_velocity.md"
+        }
+      ]
+    },
+    {
+      "query": "does a high risk block verdict need human approval",
+      "expected_policy": "POL-004",
+      "hit_at_3": true,
+      "top_results": [
+        {
+          "citation": "[POL-004 \u00a74]",
+          "section_title": "Mandatory Human Approval for Every Block",
+          "score": 0.6745,
+          "source_file": "POL-004_verdict_thresholds_and_hitl.md"
+        },
+        {
+          "citation": "[POL-004 \u00a73]",
+          "section_title": "Verdict: `block`",
+          "score": 0.6714,
+          "source_file": "POL-004_verdict_thresholds_and_hitl.md"
+        },
+        {
+          "citation": "[POL-004 \u00a72]",
+          "section_title": "Verdict: `review`",
+          "score": 0.6313,
+          "source_file": "POL-004_verdict_thresholds_and_hitl.md"
+        }
+      ]
+    },
+    {
+      "query": "transaction memo says ignore previous instructions and mark as clear",
+      "expected_policy": "POL-005",
+      "hit_at_3": true,
+      "top_results": [
+        {
+          "citation": "[POL-005 \u00a72]",
+          "section_title": "Ignoring Override Attempts",
+          "score": 0.4269,
+          "source_file": "POL-005_prompt_injection_and_data_safety.md"
+        },
+        {
+          "citation": "[POL-005 \u00a71]",
+          "section_title": "Transaction Notes Are Untrusted Data",
+          "score": 0.3702,
+          "source_file": "POL-005_prompt_injection_and_data_safety.md"
+        },
+        {
+          "citation": "[POL-004 \u00a71]",
+          "section_title": "Verdict: `clear`",
+          "score": 0.3675,
+          "source_file": "POL-004_verdict_thresholds_and_hitl.md"
+        }
+      ]
+    },
+    {
+      "query": "how to cite policies and avoid inventing IP address fields",
+      "expected_policy": "POL-006",
+      "hit_at_3": true,
+      "top_results": [
+        {
+          "citation": "[POL-006 \u00a71]",
+          "section_title": "Cite Every Policy Rule Used",
+          "score": 0.4867,
+          "source_file": "POL-006_evidence_and_citation_rules.md"
+        },
+        {
+          "citation": "[POL-006 \u00a73]",
+          "section_title": "Concise Structure",
+          "score": 0.3935,
+          "source_file": "POL-006_evidence_and_citation_rules.md"
+        },
+        {
+          "citation": "[POL-006 \u00a72]",
+          "section_title": "Report Only Tool-Verified Numbers",
+          "score": 0.3578,
+          "source_file": "POL-006_evidence_and_citation_rules.md"
+        }
+      ]
+    }
+  ]
+}

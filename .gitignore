@@ -1,0 +1,34 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Large data & local artifacts
+data/*.csv
+data/*.zip
+data/*.parquet
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+!data/paysim_demo.db
+models/*.pt
+models/*.pkl
+models/*.joblib
+models/faiss_index/
+# Commit tiny trained artifacts (~64 KB total) for Streamlit Community Cloud
+!models/fraud_mlp.pt
+!models/logreg_baseline.joblib
+!models/preprocessor.joblib
+!models/faiss_index/
+!models/faiss_index/**
+
+# OS / IDE / Agent metadata
+.agent/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

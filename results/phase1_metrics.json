@@ -1,0 +1,277 @@
+{
+  "dataset": "data\\PS_20174392719_1491204439457_log.csv",
+  "feature_columns": [
+    "log_amount",
+    "log_oldbalanceOrg",
+    "log_oldbalanceDest",
+    "log_amount_to_orig_ratio",
+    "orig_balance_zero",
+    "dest_balance_zero",
+    "is_dest_merchant",
+    "exceeds_orig_balance",
+    "drains_orig_exact",
+    "hour_sin",
+    "hour_cos",
+    "type_CASH_IN",
+    "type_CASH_OUT",
+    "type_DEBIT",
+    "type_PAYMENT",
+    "type_TRANSFER"
+  ],
+  "excluded_columns": {
+    "isFraud": "Target label.",
+    "isFlaggedFraud": "Simulator built-in rule flag (>200k transfers); not an independent input.",
+    "newbalanceOrig": "Post-transaction balance; leaks PaySim fraud via ledger error patterns.",
+    "newbalanceDest": "Post-transaction balance; leaks PaySim fraud via ledger error patterns.",
+    "nameOrig": "Raw high-cardinality sender ID (almost never repeats in PaySim).",
+    "nameDest": "Raw high-cardinality recipient ID (only prefix C/M is used safely).",
+    "step": "Raw simulation hour index (excluded to prevent overfitting to time; only step % 24 is used)."
+  },
+  "split_summary": {
+    "train": {
+      "step_min": 1,
+      "step_max": 445,
+      "rows": 6010937,
+      "fraud_count": 5007,
+      "fraud_rate": 0.000833
+    },
+    "val": {
+      "step_min": 446,
+      "step_max": 594,
+      "rows": 228103,
+      "fraud_count": 1552,
+      "fraud_rate": 0.006804
+    },
+    "test": {
+      "step_min": 595,
+      "step_max": 743,
+      "rows": 123580,
+      "fraud_count": 1654,
+      "fraud_rate": 0.013384
+    }
+  },
+  "logistic_regression": {
+    "val_at_0_5": {
+      "threshold": 0.5,
+      "pr_auc": 0.999991,
+      "roc_auc": 1.0,
+      "precision": 0.986641,
+      "recall": 0.999356,
+      "f1": 0.992958,
+      "confusion_matrix": {
+        "tn": 226530,
+        "fp": 21,
+        "fn": 1,
+        "tp": 1551
+      }
+    },
+    "val_at_tuned_threshold": {
+      "threshold": 0.75,
+      "pr_auc": 0.999991,
+      "roc_auc": 1.0,
+      "precision": 1.0,
+      "recall": 0.999356,
+      "f1": 0.999678,
+      "confusion_matrix": {
+        "tn": 226551,
+        "fp": 0,
+        "fn": 1,
+        "tp": 1551
+      }
+    },
+    "test_at_0_5": {
+      "threshold": 0.5,
+      "pr_auc": 0.999995,
+      "roc_auc": 1.0,
+      "precision": 0.992797,
+      "recall": 1.0,
+      "f1": 0.996386,
+      "confusion_matrix": {
+        "tn": 121914,
+        "fp": 12,
+        "fn": 0,
+        "tp": 1654
+      }
+    },
+    "test_at_tuned_threshold": {
+      "threshold": 0.75,
+      "pr_auc": 0.999995,
+      "roc_auc": 1.0,
+      "precision": 0.999395,
+      "recall": 0.998791,
+      "f1": 0.999093,
+      "confusion_matrix": {
+        "tn": 121925,
+        "fp": 1,
+        "fn": 2,
+        "tp": 1652
+      }
+    },
+    "coefficients_sorted_by_abs": [
+      {
+        "feature": "orig_balance_zero",
+        "coef": 8.8948
+      },
+      {
+        "feature": "log_amount_to_orig_ratio",
+        "coef": -4.2332
+      },
+      {
+        "feature": "is_dest_merchant",
+        "coef": -3.914
+      },
+      {
+        "feature": "type_PAYMENT",
+        "coef": -3.914
+      },
+      {
+        "feature": "log_oldbalanceDest",
+        "coef": -3.8723
+      },
+      {
+        "feature": "type_CASH_OUT",
+        "coef": 2.9042
+      },
+      {
+        "feature": "log_oldbalanceOrg",
+        "coef": 2.3382
+      },
+      {
+        "feature": "type_TRANSFER",
+        "coef": 1.8991
+      },
+      {
+        "feature": "dest_balance_zero",
+        "coef": -1.6077
+      },
+      {
+        "feature": "drains_orig_exact",
+        "coef": 1.3271
+      },
+      {
+        "feature": "log_amount",
+        "coef": 1.2302
+      },
+      {
+        "feature": "exceeds_orig_balance",
+        "coef": -0.8623
+      },
+      {
+        "feature": "hour_sin",
+        "coef": 0.3235
+      },
+      {
+        "feature": "hour_cos",
+        "coef": 0.1922
+      },
+      {
+        "feature": "type_CASH_IN",
+        "coef": -0.1522
+      },
+      {
+        "feature": "type_DEBIT",
+        "coef": -0.0022
+      }
+    ]
+  },
+  "pytorch_mlp": {
+    "device": "cpu",
+    "raw_pos_weight": 1199.507,
+    "effective_pos_weight_used": 50.0,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.036804,
+        "val_pr_auc": 0.999023
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.002929,
+        "val_pr_auc": 0.999925
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.002444,
+        "val_pr_auc": 0.999998
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.002049,
+        "val_pr_auc": 0.999999
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.002096,
+        "val_pr_auc": 1.0
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.00189,
+        "val_pr_auc": 1.0
+      }
+    ],
+    "val_at_0_5": {
+      "threshold": 0.5,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_matrix": {
+        "tn": 226551,
+        "fp": 0,
+        "fn": 0,
+        "tp": 1552
+      }
+    },
+    "val_at_tuned_threshold": {
+      "threshold": 0.45,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_matrix": {
+        "tn": 226551,
+        "fp": 0,
+        "fn": 0,
+        "tp": 1552
+      }
+    },
+    "test_at_0_5": {
+      "threshold": 0.5,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "precision": 1.0,
+      "recall": 0.999395,
+      "f1": 0.999698,
+      "confusion_matrix": {
+        "tn": 121926,
+        "fp": 0,
+        "fn": 1,
+        "tp": 1653
+      }
+    },
+    "test_at_tuned_threshold": {
+      "threshold": 0.45,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "precision": 1.0,
+      "recall": 0.999395,
+      "f1": 0.999698,
+      "confusion_matrix": {
+        "tn": 121926,
+        "fp": 0,
+        "fn": 1,
+        "tp": 1653
+      }
+    }
+  },
+  "synthetic_artifact_note": {
+    "test_fraud_total": 1654,
+    "test_fraud_with_exact_drain": 1596,
+    "test_legit_with_exact_drain": 0,
+    "test_non_drain_fraud_total": 58,
+    "mlp_test_non_drain_fraud_caught_at_tuned_thr": 57
+  }
+}

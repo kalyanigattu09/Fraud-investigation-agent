@@ -1,0 +1,84 @@
+{
+  "csv_path": "data\\PS_20174392719_1491204439457_log.csv",
+  "rows": 6362620,
+  "columns": [
+    "step",
+    "type",
+    "amount",
+    "nameOrig",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "nameDest",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "isFraud",
+    "isFlaggedFraud"
+  ],
+  "missing_expected_columns": [],
+  "missing_values_total": 0,
+  "step_min": 1,
+  "step_max": 743,
+  "step_unique": 743,
+  "fraud_count": 8213,
+  "fraud_rate": 0.001291,
+  "flagged_fraud_count": 16,
+  "flagged_fraud_true_positives": 16,
+  "flagged_fraud_false_positives": 0,
+  "by_type": {
+    "CASH_IN": {
+      "rows": 1399284,
+      "fraud_count": 0,
+      "fraud_rate": 0.0
+    },
+    "CASH_OUT": {
+      "rows": 2237500,
+      "fraud_count": 4116,
+      "fraud_rate": 0.00184
+    },
+    "DEBIT": {
+      "rows": 41432,
+      "fraud_count": 0,
+      "fraud_rate": 0.0
+    },
+    "PAYMENT": {
+      "rows": 2151495,
+      "fraud_count": 0,
+      "fraud_rate": 0.0
+    },
+    "TRANSFER": {
+      "rows": 532909,
+      "fraud_count": 4097,
+      "fraud_rate": 0.007688
+    }
+  },
+  "account_history_support": {
+    "nameOrig_unique": 6353307,
+    "nameOrig_pct_unique": 99.854,
+    "nameOrig_with_gt1_tx": 9298,
+    "nameOrig_max_tx": 3,
+    "fraud_nameOrig_with_gt1_tx": 28,
+    "nameDest_unique": 2722362,
+    "nameDest_pct_unique": 42.787,
+    "nameDest_with_gt1_tx": 459658,
+    "nameDest_with_gt5_tx": 243379,
+    "nameDest_max_tx": 113,
+    "fraud_nameDest_with_gt1_tx": 5496,
+    "fraud_nameDest_multiple_fraud_tx": 44
+  },
+  "merchant_destinations": {
+    "rows": 2151495,
+    "fraud_count": 0,
+    "oldbalanceDest_zero_pct": 100.0,
+    "newbalanceDest_zero_pct": 100.0,
+    "customer_dest_oldbalanceDest_zero_pct": 13.129
+  },
+  "pre_tx_exact_drain_check": {
+    "rows_matching_amount_eq_oldbalanceOrg": 8019,
+    "fraud_rate_when_exact_drain": 0.999875,
+    "share_of_all_fraud_with_exact_drain": 0.976257
+  },
+  "leakage_check_post_tx_balance_error": {
+    "legit_pct_with_nonzero_orig_err": 79.907,
+    "fraud_pct_with_nonzero_orig_err": 0.548
+  }
+}
